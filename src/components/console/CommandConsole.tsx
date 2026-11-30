@@ -3,9 +3,10 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { useImuStore } from "../../stores/imu-store";
 import { useI18n } from "../../i18n";
+import { translateError } from "../../i18n/backend";
 
 export function CommandConsole() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [input, setInput] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
   const connected = useImuStore((s) => s.connected);
@@ -35,7 +36,7 @@ export function CommandConsole() {
     try {
       await invoke("send_command", { command: cmd });
     } catch (e) {
-      addConsoleLine(`[ERROR] ${String(e)}`);
+      addConsoleLine(`[ERROR] ${translateError(lang, e)}`);
     }
   };
 

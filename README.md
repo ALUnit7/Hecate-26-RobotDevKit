@@ -13,7 +13,7 @@
 ![Platform](https://img.shields.io/badge/platform-Windows%20|%20Linux-blue)
 ![Framework](https://img.shields.io/badge/framework-Tauri%20v2-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Version](https://img.shields.io/badge/version-1.3.0-brightgreen)
+![Version](https://img.shields.io/badge/version-1.3.1-brightgreen)
 
 ---
 
@@ -336,6 +336,11 @@ src/
 ---
 
 ## 路线图
+
+### 已完成 (v1.3.1)
+
+- [x] **后端文案本地化** — i18n 扩展到此前只存在于 Rust 侧的英文：33 条电机参数说明、24 条后端错误信息、11 个故障位名称。未命中的消息原样透传，新增命令不会出现缺失键占位符
+- [x] **报错即时跟随语言切换** — 错误与故障在渲染时翻译，切换语言后已显示的报错会立即更新
 
 ### 已完成 (v1.3.0)
 
