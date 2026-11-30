@@ -3,6 +3,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { useMotorStore } from "../../stores/motor-store";
 import type { MotorMode } from "../../types/motor";
 import { useI18n } from "../../i18n";
+import { translateError } from "../../i18n/backend";
 import type { I18nKeys } from "../../i18n/zh";
 
 const MODE_LABELS: Record<MotorMode, I18nKeys> = {
@@ -14,7 +15,7 @@ const MODE_LABELS: Record<MotorMode, I18nKeys> = {
 const FREQ_OPTIONS = [50, 100, 200, 500, 1000];
 
 export function MotorControlPanel() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const connected = useMotorStore((s) => s.connected);
   const activeMotorId = useMotorStore((s) => s.activeMotorId);
   const discoveredMotors = useMotorStore((s) => s.discoveredMotors);
@@ -376,7 +377,7 @@ export function MotorControlPanel() {
 
       {/* Error display */}
       {error && (
-        <p className="mt-2 text-red-400 text-[10px] break-all">{error}</p>
+        <p className="mt-2 text-red-400 text-[10px] break-all">{translateError(lang, error)}</p>
       )}
     </div>
   );
