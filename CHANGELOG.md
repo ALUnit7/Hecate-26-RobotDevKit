@@ -5,6 +5,21 @@ All notable changes to Hecate-26 RobotDevKit will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.1] - 2026-11-30
+
+### Added
+- **后端文案本地化** — i18n 此前只覆盖前端 UI，Rust 侧文本在中文界面下仍是英文。新增 `src/i18n/backend.ts`：
+  - `translateParamDesc(lang, name, fallback)` — 33 条电机参数说明，按 `get_param_table` 返回的稳定 `name` 查表（`param.<name>.desc`），后端未知参数回退到原始 `desc`
+  - `translateError(lang, err)` — 24 条后端错误信息规则，覆盖串口 / UDP / SBUS / 录制 / 预设。仅翻译静态部分，OS 与 std 的细节原样透传
+  - `translateFault(lang, name)` — 11 个故障位名称，键为 `motor_protocol.rs` `decode_faults()` 的原始字符串
+  - 三者未命中时一律原样返回，后端新增消息不会显示缺失键占位符
+- 词表新增 `param.*.desc`（33）与 `fault.*`（11）共 44 个 key，中英双语同步
+
+### Changed
+- 错误显示改为**渲染时翻译**（`ConnectionToolbar`、`MotorToolbar`、`MotorControlPanel`、`SbusToolbar`）：切换语言后，屏幕上已显示的报错会立即跟随更新，无需重新触发
+- 参数面板的悬浮说明、故障列表、`CommandConsole` 的 `[ERROR]` 行、`Set CAN ID` 的失败提示接通翻译层
+- 版本号统一为 1.3.1（`package.json` 此前滞后于 1.1.1）、`Cargo.toml`、`Cargo.lock`、`tauri.conf.json`、页脚与 README 徽章
+
 ## [1.3.0] - 2026-11-07
 
 ### Added

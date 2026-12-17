@@ -5,11 +5,12 @@ import type { PortInfo } from "../../types/imu";
 import { useImuStore } from "../../stores/imu-store";
 import { cn } from "../../lib/utils";
 import { useI18n } from "../../i18n";
+import { translateError } from "../../i18n/backend";
 
 const BAUD_RATES = [4800, 9600, 19200, 38400, 57600, 115200, 230400, 460800, 921600];
 
 export function ConnectionToolbar() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [ports, setPorts] = useState<PortInfo[]>([]);
   const [selectedPort, setSelectedPort] = useState("");
   const [error, setError] = useState("");
@@ -123,8 +124,11 @@ export function ConnectionToolbar() {
       {/* Status */}
       <div className="flex items-center gap-2 ml-auto text-sm">
         {error && (
-          <span className="text-red-400 max-w-[300px] truncate" title={error}>
-            {error}
+          <span
+            className="text-red-400 max-w-[300px] truncate"
+            title={translateError(lang, error)}
+          >
+            {translateError(lang, error)}
           </span>
         )}
         <div className="flex items-center gap-1.5">

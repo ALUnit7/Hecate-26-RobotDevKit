@@ -3,9 +3,14 @@ import { invoke } from "@tauri-apps/api/core";
 import { useMotorStore } from "../../stores/motor-store";
 import type { ParamDef } from "../../types/motor";
 import { useI18n } from "../../i18n";
+import {
+  translateError,
+  translateFault,
+  translateParamDesc,
+} from "../../i18n/backend";
 
 export function MotorParamsPanel() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const connected = useMotorStore((s) => s.connected);
   const config = useMotorStore((s) => s.config);
   const activeMotorId = useMotorStore((s) => s.activeMotorId);
@@ -179,7 +184,7 @@ export function MotorParamsPanel() {
                 {writableParams.map((p) => (
                   <tr key={p.index} className="border-b border-zinc-800/50 hover:bg-zinc-800/30">
                     <td className="py-0.5 px-1 text-zinc-600">0x{p.index.toString(16).toUpperCase()}</td>
-                    <td className="py-0.5 px-1 text-zinc-300" title={p.desc}>{p.name}</td>
+                    <td className="py-0.5 px-1 text-zinc-300" title={translateParamDesc(lang, p.name, p.desc)}>{p.name}</td>
                     <td className={`py-0.5 px-1 text-right ${valueColor(p.index, "text-blue-400")}`}>{formatValue(p, p.index)}</td>
                     <td className="py-0.5 px-1">
                       <input
@@ -236,7 +241,7 @@ export function MotorParamsPanel() {
                     {readonlyParams.map((p) => (
                       <tr key={p.index} className="border-b border-zinc-800/50 hover:bg-zinc-800/30">
                         <td className="py-0.5 px-1 text-zinc-600">0x{p.index.toString(16).toUpperCase()}</td>
-                        <td className="py-0.5 px-1 text-zinc-300" title={p.desc}>{p.name}</td>
+                        <td className="py-0.5 px-1 text-zinc-300" title={translateParamDesc(lang, p.name, p.desc)}>{p.name}</td>
                         <td className={`py-0.5 px-1 text-right ${valueColor(p.index, "text-emerald-400")}`}>{formatValue(p, p.index)}</td>
                         <td className="py-0.5 px-1 text-center">
                           <button
@@ -463,7 +468,7 @@ export function MotorParamsPanel() {
                       await invoke("udp_update_motor_ids", { motorId: id, masterId: config.master_id }).catch(() => {});
                       setCanIdStatus(t("motor.config.setCanId.success", { id }));
                     } catch (e) {
-                      setCanIdStatus(t("motor.config.setCanId.error", { e: String(e) }));
+                      setCanIdStatus(t("motor.config.setCanId.error", { e: translateError(lang, e) }));
                     }
                   }}
                 >
@@ -523,7 +528,7 @@ export function MotorParamsPanel() {
                     {faultStatus.faults.map((f, i) => (
                       <div key={i} className="text-[11px] text-red-400 flex items-center gap-1.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" />
-                        {f}
+                        {translateFault(lang, f)}
                       </div>
                     ))}
                   </div>

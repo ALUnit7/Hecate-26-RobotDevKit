@@ -13,7 +13,7 @@ Currently features three core modules + a unified recording/playback system:
 ![Platform](https://img.shields.io/badge/platform-Windows%20|%20Linux-blue)
 ![Framework](https://img.shields.io/badge/framework-Tauri%20v2-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Version](https://img.shields.io/badge/version-1.3.0-brightgreen)
+![Version](https://img.shields.io/badge/version-1.3.1-brightgreen)
 
 ---
 
@@ -332,6 +332,11 @@ src/
 ---
 
 ## Roadmap
+
+### Completed (v1.3.1)
+
+- [x] **Backend message localization** — i18n now covers text that previously only existed on the Rust side: 33 motor parameter descriptions, 24 backend error messages, 11 fault bit names. Unmatched messages pass through verbatim, so new commands never show a missing-key placeholder
+- [x] **Errors follow language switches live** — errors and faults are translated at render time, so an error already on screen re-renders in the new language
 
 ### Completed (v1.3.0)
 

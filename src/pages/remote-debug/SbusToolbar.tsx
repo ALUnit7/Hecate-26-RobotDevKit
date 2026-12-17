@@ -5,12 +5,13 @@ import { useSbusStore } from "../../stores/sbus-store";
 import type { PortInfo } from "../../types/imu";
 import { cn } from "../../lib/utils";
 import { useI18n } from "../../i18n";
+import { translateError } from "../../i18n/backend";
 
 const BAUD_RATES = [100000, 115200, 200000];
 
 /** Shared serial connection toolbar used by both mapped and raw sub-pages */
 export function SbusToolbar() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [ports, setPorts] = useState<PortInfo[]>([]);
   const [selectedPort, setSelectedPort] = useState("");
   const { connected, baudRate, signalLost, error, setConnected, setBaudRate, setError, reset } =
@@ -107,7 +108,11 @@ export function SbusToolbar() {
           </span>
         </div>
       </div>
-      {error && <span className="w-full text-red-400 text-[10px] mt-0.5">{error}</span>}
+      {error && (
+        <span className="w-full text-red-400 text-[10px] mt-0.5">
+          {translateError(lang, error)}
+        </span>
+      )}
     </div>
   );
 }

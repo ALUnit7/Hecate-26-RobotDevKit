@@ -3,11 +3,12 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { useMotorStore } from "../../stores/motor-store";
 import { useI18n } from "../../i18n";
+import { translateError } from "../../i18n/backend";
 import { FiWifi, FiWifiOff, FiSettings, FiActivity, FiSearch, FiStopCircle } from "react-icons/fi";
 import type { UdpConfig, DiscoveredMotor } from "../../types/motor";
 
 export function MotorToolbar() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { connected, config, setConfig, setConnected, fps,
     discoveredMotors, setDiscoveredMotors, activeMotorId, setActiveMotor, addMotor } = useMotorStore();
   const [showSettings, setShowSettings] = useState(false);
@@ -239,7 +240,7 @@ export function MotorToolbar() {
 
       {/* Error */}
       {error && (
-        <span className="text-red-400 text-[10px] ml-2">{error}</span>
+        <span className="text-red-400 text-[10px] ml-2">{translateError(lang, error)}</span>
       )}
 
       {/* Discovered motors chip badges */}
